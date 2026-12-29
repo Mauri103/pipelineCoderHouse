@@ -1,0 +1,7 @@
+project_name  = "coderhouse-proyecto-final"
+environment   = "local"
+image_name    = "mauri103/api-clima:latest"
+external_port = 8000
+internal_port = 8000
+owner         = "mauricio-alvarez"
+cost_center   = "lab-local"
