@@ -155,10 +155,12 @@ jobs:
           echo "$KUBECONFIG_B64" | base64 -d > ~/.kube/config
           chmod 600 ~/.kube/config
 
-      - name: Validate K8s manifests (dry-run)
+      - name: Validate K8s manifests (kubeconform)
         if: hashFiles('k8s/*.yaml', 'k8s/*.yml') != ''
         run: |
-          kubectl apply --dry-run=client -f ${{ env.K8S_DIR }}/
+          curl -sSLf https://github.com/yannh/kubeconform/releases/latest/download/kubeconform-linux-amd64.tar.gz -o /tmp/kubeconform.tar.gz
+          tar -xzf /tmp/kubeconform.tar.gz -C /tmp kubeconform
+          /tmp/kubeconform -strict -summary ${{ env.K8S_DIR }}/
 
       - name: Apply K8s manifests
         if: env.KUBECONFIG_B64 != '' && hashFiles('k8s/*.yaml', 'k8s/*.yml') != ''
