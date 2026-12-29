@@ -1,0 +1,14 @@
+.git
+.github
+.venv
+__pycache__
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache
+terraform/.terraform
+terraform/*.tfstate*
+k8s
+monitoring
+*.md
+*.pdf

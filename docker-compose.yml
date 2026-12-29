@@ -1,0 +1,20 @@
+services:
+  api-clima:
+    image: api-clima:local
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    container_name: api-clima
+    ports:
+      - "8000:8000"
+    environment:
+      CITY_NAME: "Montevideo"
+      CITY_LAT: "-34.9011"
+      CITY_LON: "-56.1645"
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=3)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 10s
