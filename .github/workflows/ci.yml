@@ -164,8 +164,14 @@ jobs:
       - name: Apply K8s manifests
         if: hashFiles('k8s/**/*.yaml', 'k8s/**/*.yml') != ''
         run: |
-          kubectl apply -f ${{ env.K8S_DIR }}/
+          kubectl apply -f ${{ env.K8S_DIR }}/namespace.yaml
+          kubectl wait --for=jsonpath='{.status.phase}'=Active namespace/api-clima --timeout=30s
+          kubectl apply -f ${{ env.K8S_DIR }}/deployment.yaml \
+                        -f ${{ env.K8S_DIR }}/service.yaml \
+                        -f ${{ env.K8S_DIR }}/hpa.yaml \
+                        -f ${{ env.K8S_DIR }}/ingress.yaml
           if [ -d "${{ env.MONITORING_DIR }}" ]; then
+            kubectl apply -f ${{ env.MONITORING_DIR }}/namespace.yaml 2>/dev/null || true
             kubectl apply -f ${{ env.MONITORING_DIR }}/
           fi
           kubectl get pods,svc,ingress,hpa -n api-clima -o wide
