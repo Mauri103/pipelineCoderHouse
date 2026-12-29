@@ -100,11 +100,10 @@ Repositorio: [https://github.com/Mauri103/pipelineCoderHouse](https://github.com
 
 ### Evidencias de Terraform (`docs/evidencias/terraform/`)
 
-Las capturas y salidas de validación de IaC se encuentran en [`./docs/evidencias/terraform/`](./docs/evidencias/terraform/):
+**Las capturas y salidas de validación de IaC se encuentran en [`./docs/evidencias/terraform/`](./docs/evidencias/terraform/):**
 
-| Captura | Descripción | Vista previa |
-|---|---|---|
-| `terraformValidate.png` | Validación en CI (`terraform fmt -check`, `init -backend=false` y `validate`; `plan` deshabilitado en el runner sin backend). | ![Terraform validate](./docs/evidencias/terraform/terraformValidate.png) |
+### Validación en CI (`terraform fmt -check`, `init -backend=false` y `validate`; `plan` deshabilitado en el runner sin backend) ###
+![Terraform validate](./docs/evidencias/terraform/terraformValidate.png) 
 
 ### Capturas incluidas en la entrega
 
