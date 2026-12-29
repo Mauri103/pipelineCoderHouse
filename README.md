@@ -100,13 +100,28 @@ Repositorio: [https://github.com/Mauri103/pipelineCoderHouse](https://github.com
 
 ### Capturas incluidas en la entrega
 
+### Resultado de Github Actions ###
 ![Pipeline en verde](./docs/evidencias/actionsAprobadas.png)
+
+### K3s funcionando y PODS corriendo ###
+
 ![Estado k3s](./docs/evidencias/k3sFuncionando.png)
+
+### Consumo real de RAM de cada POD ###
+
 ![Consumo real](./docs/evidencias/consumoReal.png)
+
+### Datasource y metricas en Grafana desde Prometheus ###
+
 ![Datasource Prometheus](./docs/evidencias/grafanaConectadoaPrometheus.png)
+---
 ![Métrica up](./docs/evidencias/up.png)
+---
 ![Memoria residente](./docs/evidencias/residentMemory.png)
+---
 ![HTTP requests acumuladas](./docs/evidencias/httpRequestAcumuladas.png)
+
+### Dashboard de Grafana con metricas ###
 ![Dashboard Api Clima](./docs/evidencias/DashboardGrafana.png)
 
 
