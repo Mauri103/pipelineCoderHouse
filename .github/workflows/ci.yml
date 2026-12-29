@@ -1,4 +1,4 @@
-name: CI/CD - App, Security, Docker, Terraform & K8s
+name: CI/CD - App, Seguridad, Docker, Terraform & K8s
 
 on:
   push:
