@@ -16,7 +16,6 @@ env:
   K8S_DIR: k8s
 
 jobs:
-  # 1. Build, Test y SAST
   build-test-sast:
     name: 1. Build, Test & SAST (Bandit)
     runs-on: ubuntu-latest
@@ -53,7 +52,6 @@ jobs:
           name: sast-bandit-report
           path: app/bandit-report.txt
 
-  # 2. Build & Push Docker + Trivy (Container Scan)
   docker-build-push:
     name: 2. Docker Build, Scan & Push
     needs: build-test-sast
@@ -111,7 +109,6 @@ jobs:
             ${{ env.IMAGE_NAME }}:latest
             ${{ env.IMAGE_NAME }}:${{ github.sha }}
 
-  # 3. Terraform (IaC)
   terraform:
     name: 3. Terraform fmt, validate & plan
     runs-on: ubuntu-latest
@@ -140,7 +137,6 @@ jobs:
         if: false
         run: terraform plan -no-color -input=false
 
-  # 4. Deploy en Kubernetes
   deploy-k8s:
     name: 4. Deploy to Kubernetes
     needs: [docker-build-push, terraform]
@@ -170,7 +166,6 @@ jobs:
           kubectl apply -f ${{ env.K8S_DIR }}/
           kubectl get pods,svc,ingress -o wide
 
-  # 5. DAST (OWASP ZAP Baseline)
   dast:
     name: 5. DAST (OWASP ZAP Baseline)
     needs: deploy-k8s
