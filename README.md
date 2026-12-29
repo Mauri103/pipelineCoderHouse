@@ -100,21 +100,15 @@ Repositorio: [https://github.com/Mauri103/pipelineCoderHouse](https://github.com
 
 ### Capturas incluidas en la entrega
 
-| Archivo | Descripción |
-|---|---|
-| `imagen_3.png` | Último workflow de GitHub Actions con los 5 jobs aprobados. Incluye una anotación informativa sobre la deprecación de Node.js 20. |
-| `k3sFunciona.png` | Pods de `api-clima` (`2/2` `Running`, `0` restarts), `Service`, `Ingress`, `HPA` (`cpu: 3%/70%`) y pods/servicios de `monitoring`. |
-| `consumoReal.png` | Resultado de `kubectl top nodes` (`1107m` / `55%` CPU, `5166Mi` / `67%` RAM) y consumo de los pods (`api-clima`: ~3–4m / 35Mi; `grafana`: 15m / 246Mi; `prometheus`: 5m / 46Mi). |
-| `grafanaConectadoaPrometheus.png` | Datasource `Prometheus` configurado como `default` en Grafana (`localhost:3000`). |
-| `up.jpg` | Serie `up` en valor `1` para `prometheus` y `api-clima`. |
-| `residentMemory.jpg` | Métrica `process_resident_memory_bytes` representada en gráfico y valores crudos. |
-| `httpRequest.jpg` | Contadores acumulados `prometheus_http_requests_total` (`code="200"`). |
-| `imagen.jpg` | Dashboard `Api Clima` guardado con paneles de *Disponibilidad*, *Memoria residente* (en bytes) y *Total HTTP Request internas acumuladas*. |
+![Pipeline en verde](./docs/evidencias/actionsAprobadas.png)
+![Estado k3s](./docs/evidencias/k3sFuncionando.png)
+![Consumo real](./docs/evidencias/consumoReal.png)
+![Datasource Prometheus](./docs/evidencias/grafanaConectadoaPrometheus.png)
+![Métrica up](./docs/evidencias/up.png)
+![Memoria residente](./docs/evidencias/residentMemory.png)
+![HTTP requests acumuladas](./docs/evidencias/httpRequestAcumuladas.png)
+![Dashboard Api Clima](./docs/evidencias/DashboardGrafana.png)
 
-## Notas operativas
-
-- La columna `ADDRESS` del `Ingress` aparece vacía porque el entorno local no tiene una IP externa asignada.
-- Ante cortes intermitentes de `kubectl port-forward` hacia Grafana (`connection refused` / `lost connection to pod`), reintentar apuntando directamente al pod que se encuentre en estado `Ready` o reiniciar el `Deployment` en el namespace `monitoring`.
 
 ---
 
