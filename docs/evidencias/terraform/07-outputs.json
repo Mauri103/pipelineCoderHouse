@@ -1,0 +1,17 @@
+﻿{
+  "container_name": {
+    "sensitive": false,
+    "type": "string",
+    "value": "coderhouse-proyecto-final-local"
+  },
+  "endpoint_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "http://localhost:8000"
+  },
+  "health_url": {
+    "sensitive": false,
+    "type": "string",
+    "value": "http://localhost:8000/health"
+  }
+}

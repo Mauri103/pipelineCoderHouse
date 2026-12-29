@@ -1,0 +1,1 @@
+﻿OK: terraform fmt -check -recursive passed
